@@ -87,3 +87,8 @@ com verificação/correção e as camadas extras assimiladas das fontes em
 ## Veredito
 - [ ] Nenhum item crítico/alto aberto → pode publicar, com hardening agendado.
 - [ ] Item crítico aberto → corrigir antes de publicar/continuar no ar.
+
+## Pentest autorizado (opcional, módulo 13)
+- [ ] Autorização escrita do dono e escopo registrado (`../relatorio/modelo-escopo.md`).
+- [ ] Varredura rodada (`../scripts/pentest-autorizado.py`, simulação antes de executar).
+- [ ] Cada achado de ferramenta verificado humanamente antes de reportar.

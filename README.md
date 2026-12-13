@@ -45,15 +45,22 @@ seguranca-apps-ia/
 │   ├── 09-headers-configuracao.md
 │   ├── 10-rate-limit-abuso.md
 │   ├── 11-upload-arquivos.md
-│   └── 12-logs-backup-operacao.md
+│   ├── 12-logs-backup-operacao.md
+│   └── 13-pentest-autorizado.md
+├── docs/
+│   └── plano-pentest.md       ← evolução p/ pentest: 7 blocos, fases
 ├── checklist/
 │   └── checklist-auditoria.md ← os 14 itens + camadas extras, marcável
 ├── prompts/
 │   └── prompt-auditoria.md    ← prompt pronto p/ colar em qualquer IA
 ├── relatorio/
-│   └── modelo-relatorio.md    ← modelo de relatório de achados
+│   ├── modelo-relatorio.md    ← modelo de relatório de achados
+│   └── modelo-escopo.md       ← escopo de pentest autorizado (preencher antes)
 └── scripts/
-    └── scan-segredos.py       ← scanner próprio, somente leitura
+    ├── scan-segredos.py       ← scanner próprio, somente leitura
+    └── pentest-autorizado.py  ← orquestra scanners (Semgrep, Trivy, Nmap,
+                                 testssl.sh, ZAP baseline, Nuclei) com trava
+                                 de autorização + escopo; simula por padrão
 ```
 
 A ideia: a `SKILL.md` é o **orquestrador** (método, modos, regras de evidência);
@@ -68,7 +75,7 @@ Neste ambiente, skills próprias ficam em `~/workspace/custom-skills/<nome>/`:
 ```bash
 mkdir -p ~/workspace/custom-skills/seguranca-apps-ia
 cp SKILL.md skill.yaml ~/workspace/custom-skills/seguranca-apps-ia/
-cp -r modulos checklist prompts relatorio scripts \
+cp -r modulos checklist prompts relatorio scripts docs \
   ~/workspace/custom-skills/seguranca-apps-ia/
 ```
 
@@ -84,6 +91,10 @@ Peça em linguagem natural, por exemplo:
 - "Revisa a segurança deste diff/PR" → modo revisão de mudança
 - "Esse app que baixei é seguro pra rodar?" → modo intake de repositório desconhecido
 - "Como protejo o RLS do Supabase?" → modo orientação (consulta o módulo 07)
+- "Roda um pentest no meu app" → modo pentest autorizado: exige autorização
+  escrita e escopo registrado; varredura com scanners open source já
+  instalados (nunca baixa binário automaticamente). Plano completo em
+  [docs/plano-pentest.md](docs/plano-pentest.md)
 
 Regras que a skill segue sempre:
 
@@ -96,8 +107,10 @@ Regras que a skill segue sempre:
 
 ## Limitações (o que ficou de fora)
 
-- **Não é pentest.** Não executa exploração ativa, não testa app no ar sem autorização
-  explícita e escopo definido.
+- **Pentest só na fase 1 (varredura orquestrada) e só com autorização +
+  escopo.** DAST ativo profundo, infra/rede, lógica de negócio executada,
+  mobile/API a fundo e LGPD são fases seguintes do
+  [plano](docs/plano-pentest.md), ainda não implementadas.
 - **Não cobre** segurança de rede/infra profunda (firewall, segmentação), binários/
   memória (C/C++), mobile nativo a fundo, nem conformidade legal (LGPD é tema próprio).
 - **Não garante ausência de brechas.** Cobre as classes de falha mais comuns e graves;
