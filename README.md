@@ -1,0 +1,107 @@
+# Segurança para Apps com IA — skill de auditoria
+
+Repositório único que assimila o que importa das melhores skills e referências
+públicas de segurança de aplicações e transforma tudo numa skill instalável do
+Muse, em português, pensada para quem constrói app com IA (vibe coding:
+Lovable, v0, Bolt, Cursor, Claude, Replit etc.) e para auditoria de código em geral.
+
+> **Aviso honesto:** nenhuma skill cobre "tudo". Segurança não é um estado que se
+> alcança e pronto: é defesa em camadas + manutenção contínua. Esta skill cobre
+> as falhas mais comuns e mais graves de apps web feitos com IA e o método para
+> auditá-las. Ela não substitui pentest profissional quando o sistema guarda
+> dinheiro ou dado sensível de cliente. Veja "Limitações" no fim.
+
+## O que veio de cada fonte
+
+| Fonte | O que foi assimilado |
+|---|---|
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT) | Método: modos de operação (orientação, auditoria completa, revisão de diff, modelo de ameaças), princípio "fronteira + resultado", separar prioridade de certeza, verificação independente de cada achado, menor correção eficaz |
+| [engrshoaibh/owasp-security-audit-skill](https://github.com/engrshoaibh/owasp-security-audit-skill) (Apache-2.0) | Mapeamento OWASP (Top 10, ASVS, API Top 10, LLM Top 10), modos rápido/completo/seguro-desde-o-início, intake de repositório desconhecido, rubrica de severidade |
+| [luigimorel/software-audit-skill](https://github.com/luigimorel/software-audit-skill) (MIT) | Regra central "nunca confie no cliente", categorias práticas pré-produção (dinheiro/preço, BaaS, rate limit), formato de relatório com veredito e "corrija primeiro" |
+| [OWASP CheatSheetSeries](https://github.com/OWASP/CheatSheetSeries) (CC BY-SA 4.0) | Base de conhecimento por tema (autenticação, sessão, XSS, upload, senhas...), resumida com atribuição — conteúdo completo no site oficial |
+| [qazbnm456/awesome-web-security](https://github.com/qazbnm456/awesome-web-security) (sem licença declarada) | Apenas referência/link para aprofundamento; nada copiado |
+| Checklist local do Gustavo (14 itens) | Módulo `checklist/` — os 14 testes clássicos em app feito com IA, expandidos com as camadas extras |
+
+Detalhes e licenças em [CREDITS.md](CREDITS.md).
+
+## Arquitetura
+
+```
+seguranca-apps-ia/
+├── README.md                  ← este arquivo
+├── SKILL.md                   ← skill principal: orquestra a auditoria
+├── skill.yaml                 ← metadados da skill (Muse)
+├── LICENSE                    ← MIT (conteúdo próprio)
+├── CREDITS.md                 ← fontes, licenças e atribuições
+├── modulos/                   ← conhecimento por tema (reescrito, pt-BR)
+│   ├── 01-controle-de-acesso.md
+│   ├── 02-autenticacao-sessao.md
+│   ├── 03-injecao-xss.md
+│   ├── 04-segredos.md
+│   ├── 05-pagamento-cupom.md
+│   ├── 06-ia-prompt-injection.md
+│   ├── 07-baas-supabase-firebase.md
+│   ├── 08-dependencias-supply-chain.md
+│   ├── 09-headers-configuracao.md
+│   ├── 10-rate-limit-abuso.md
+│   ├── 11-upload-arquivos.md
+│   └── 12-logs-backup-operacao.md
+├── checklist/
+│   └── checklist-auditoria.md ← os 14 itens + camadas extras, marcável
+├── prompts/
+│   └── prompt-auditoria.md    ← prompt pronto p/ colar em qualquer IA
+├── relatorio/
+│   └── modelo-relatorio.md    ← modelo de relatório de achados
+└── scripts/
+    └── scan-segredos.py       ← scanner próprio, somente leitura
+```
+
+A ideia: a `SKILL.md` é o **orquestrador** (método, modos, regras de evidência);
+os **módulos** são o conhecimento que ela consulta conforme a stack do app;
+o **checklist** é a versão executável/manual; o **prompt** funciona fora daqui,
+em qualquer IA; o **script** faz a varredura mecânica de segredos.
+
+## Como instalar como skill do Muse
+
+Neste ambiente, skills próprias ficam em `~/workspace/custom-skills/<nome>/`:
+
+```bash
+mkdir -p ~/workspace/custom-skills/seguranca-apps-ia
+cp SKILL.md skill.yaml ~/workspace/custom-skills/seguranca-apps-ia/
+cp -r modulos checklist prompts relatorio scripts \
+  ~/workspace/custom-skills/seguranca-apps-ia/
+```
+
+Depois confirme que ela aparece na busca de skills do Muse
+(`muse.skill_search` com "segurança auditoria app IA").
+
+## Como usar
+
+Peça em linguagem natural, por exemplo:
+
+- "Audita a segurança deste projeto" → modo auditoria completa (somente leitura)
+- "Revisão rápida de segurança antes de publicar" → modo rápido (checklist + scanner)
+- "Revisa a segurança deste diff/PR" → modo revisão de mudança
+- "Esse app que baixei é seguro pra rodar?" → modo intake de repositório desconhecido
+- "Como protejo o RLS do Supabase?" → modo orientação (consulta o módulo 07)
+
+Regras que a skill segue sempre:
+
+1. **Somente leitura por padrão.** Nada de explorar, brute-force ou tocar produção.
+2. **Evidência antes de afirmação.** Achado só entra no relatório com arquivo/trecho
+   e caminho de exploração plausível; o resto vira "candidato a verificar".
+3. **Nunca reproduzir segredo inteiro** no relatório (só tipo e localização).
+4. **Prioridade ≠ certeza.** Severidade e confiança são eixos separados.
+5. **Menor correção eficaz**, na causa raiz (servidor), não no sintoma (front-end).
+
+## Limitações (o que ficou de fora)
+
+- **Não é pentest.** Não executa exploração ativa, não testa app no ar sem autorização
+  explícita e escopo definido.
+- **Não cobre** segurança de rede/infra profunda (firewall, segmentação), binários/
+  memória (C/C++), mobile nativo a fundo, nem conformidade legal (LGPD é tema próprio).
+- **Não garante ausência de brechas.** Cobre as classes de falha mais comuns e graves;
+  falha nova aparece toda semana — rode de novo a cada mudança relevante e mantenha
+  dependências atualizadas.
+- Conteúdo das fontes foi **assimilado e reescrito**; para profundidade máxima, siga
+  os links em [CREDITS.md](CREDITS.md) (OWASP ASVS e Cheat Sheets são a referência).

@@ -1,0 +1,5 @@
+name: "seguranca-apps-ia"
+title: "Segurança para Apps com IA"
+description: "Auditoria de segurança de aplicações web, com foco em apps feitos com IA (vibe coding): controle de acesso/IDOR, autenticação e sessão, injeção/XSS, segredos, pagamento/Pix/cupom, prompt injection, Supabase RLS/Firebase Rules, dependências, headers, rate limit, upload e operação. Modos: orientação, revisão rápida pré-publicação, auditoria completa somente leitura, revisão de diff e intake de repositório desconhecido. Inclui checklist dos 14 testes clássicos, prompt pronto e scanner de segredos."
+category: "Work and knowledge"
+include_in_prompt: true
