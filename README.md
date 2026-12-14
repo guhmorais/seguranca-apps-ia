@@ -105,6 +105,28 @@ Regras que a skill segue sempre:
 4. **Prioridade ≠ certeza.** Severidade e confiança são eixos separados.
 5. **Menor correção eficaz**, na causa raiz (servidor), não no sintoma (front-end).
 
+## Ferramentas do pentest autorizado (fase 1)
+
+O orquestrador `scripts/pentest-autorizado.py` chama scanners open source
+**já instalados** — nunca baixa binário automaticamente. Instale somente de
+fontes oficiais, de preferência em espaço do usuário (`~/workspace/tools/bin/`,
+que o orquestrador encontra sozinho; ou qualquer diretório no seu `PATH`):
+
+| Ferramenta | Fonte oficial | Versão testada |
+|---|---|---|
+| Semgrep | PyPI (`pip install semgrep` num venv) | 1.189.0 |
+| Trivy | releases `aquasecurity/trivy` no GitHub (conferir checksum) | 0.77.0 |
+| Nuclei | releases `projectdiscovery/nuclei` no GitHub (conferir checksum; templates oficiais com `nuclei -update-templates`) | 3.11.1 |
+| Nmap | pacote do sistema (`sudo apt install nmap`) ou pacotes oficiais extraídos em espaço do usuário | 7.94 |
+| testssl.sh | clone de `drwetter/testssl.sh` (precisa de `hexdump`) | 3.3dev |
+| OWASP ZAP | releases `zaproxy/zaproxy` no GitHub (precisa de Java 17+; testado com Temurin JRE 21) | 2.17.1 |
+
+Notas de uso: na primeira execução o Trivy baixa o banco de vulnerabilidades,
+o Semgrep baixa as regras `p/default` e o Nuclei usa os templates oficiais —
+tudo das fontes dos próprios projetos. Ferramenta ausente é pulada com
+instrução de instalação. As três travas continuam obrigatórias: autorização
+declarada, alvo exato no arquivo de escopo e simulação por padrão.
+
 ## Limitações (o que ficou de fora)
 
 - **Pentest só na fase 1 (varredura orquestrada) e só com autorização +
