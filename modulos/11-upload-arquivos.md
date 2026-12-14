@@ -12,3 +12,13 @@ Base: OWASP File Upload Cheat Sheet (resumo com atribuição).
 - Allowlist de tipos conferida pelo conteúdo, limite de tamanho, nome gerado
   pelo servidor, armazenamento fora da raiz web ou bucket privado com URL assinada.
 - Servir com `Content-Disposition: attachment` e tipo correto quando for download.
+
+## Controle C11 · Arquivos
+
+Isole processamento, limite tamanho descompactado, mantenha quarentena privada e defina descarte de arquivos rejeitados.
+
+### Evidência para revisão
+
+Fluxo de quarentena e expiração de links assinados.
+
+Registre a referência da evidência, a revisão e o responsável. Sem comprovação, mantenha o controle pendente.

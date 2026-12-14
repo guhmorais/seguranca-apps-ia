@@ -6,7 +6,7 @@ Base: OWASP Cheat Sheets de Authentication, Session Management e Password Storag
 ## O que procurar
 - Código de login (OTP) de 6 dígitos sem expiração curta e sem limite de tentativas:
   1 milhão de combinações cai em força bruta sem rate limit.
-- Senha em texto puro ou hash fraco (MD5/SHA1). Correto: Argon2id ou bcrypt.
+- Senha em texto puro ou hash fraco (MD5/SHA1).
 - JWT sem expiração, segredo fraco, algoritmo `none` aceito, ou dado sensível no payload.
 - Sessão que não expira nem invalida no logout/troca de senha.
 - Cookie de sessão sem `HttpOnly`, `Secure` e `SameSite`.
@@ -19,3 +19,13 @@ Base: OWASP Cheat Sheets de Authentication, Session Management e Password Storag
 - Hash forte com salt; política de senha por comprimento, sem regras bobas.
 - Sessão curta + refresh rotativo; invalidar no logout e na troca de senha.
 - 2FA para admin e para as contas que controlam o deploy (GitHub, provedor, e-mail).
+
+## Controle C02 · Identidade
+
+Documente cadastro, recuperação, MFA, passkeys e invalidação de sessões. Prefira Argon2id em sistemas novos. Registre parâmetros e plano de migração de hashes legados.
+
+### Evidência para revisão
+
+Política de expiração e testes de revogação após troca de senha.
+
+Registre a referência da evidência, a revisão e o responsável. Sem comprovação, mantenha o controle pendente.

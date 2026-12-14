@@ -14,3 +14,13 @@
 - **Vazou = rotacionar.** Apagar do código não desvaza: quem clonou, tem.
   Ordem: gerar nova → trocar no provedor → revogar a antiga → limpar histórico.
 - Varredura: `scripts/scan-segredos.py` desta skill + scanner do provedor git.
+
+## Controle C04 · Segredos
+
+Registre proprietário, finalidade, cofre, expiração e responsável pela rotação. Revogue credenciais expostas e investigue o uso. Inclua o histórico em uma revisão separada.
+
+### Evidência para revisão
+
+Referência ao cofre sem valores, última rotação e evidência separada sobre histórico.
+
+Registre a referência da evidência, a revisão e o responsável. Sem comprovação, mantenha o controle pendente.
