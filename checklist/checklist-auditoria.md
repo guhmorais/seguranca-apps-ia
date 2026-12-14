@@ -75,6 +75,7 @@ com verificação/correção e as camadas extras assimiladas das fontes em
 
 ### Rate limit e abuso (módulo 10)
 - [ ] Login/OTP/cadastro/API de IA com limite por conta e IP; teto de custo de IA.
+- [ ] Anti-robô em camadas: honeypot, tempo mínimo de formulário, captcha só sob suspeita (não para todo mundo), validação no servidor; humano legítimo passa sem desafio.
 
 ### Upload (módulo 11)
 - [ ] Tipo conferido pelo conteúdo, tamanho limitado, nome gerado, bucket privado.

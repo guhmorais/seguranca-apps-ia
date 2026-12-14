@@ -125,7 +125,7 @@ Consulte conforme a stack; não carregue todos sempre.
 | `modulos/07-baas-supabase-firebase.md` | Supabase RLS, Firebase Rules |
 | `modulos/08-dependencias-supply-chain.md` | pacotes, CI/CD, scripts |
 | `modulos/09-headers-configuracao.md` | deploy, CORS, CSP, HTTPS |
-| `modulos/10-rate-limit-abuso.md` | login, código, API pública, custo de IA |
+| `modulos/10-rate-limit-abuso.md` | login, código, API pública, custo de IA, anti-robô/captcha |
 | `modulos/11-upload-arquivos.md` | upload, PDF, imagem |
 | `modulos/12-logs-backup-operacao.md` | logs, backup, monitoramento, contas |
 | `modulos/13-pentest-autorizado.md` | teste ativo autorizado, escopo, scanners |
