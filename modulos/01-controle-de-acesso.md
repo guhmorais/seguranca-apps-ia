@@ -18,3 +18,13 @@ aquele objeto é dele?** Esconder botão/rota no front-end não é controle.
 - Toda consulta filtra pelo dono: `WHERE id = ? AND user_id = usuario_logado`.
 - Papel definido só pelo servidor; ignore campos de papel vindos do cliente.
 - IDs não sequenciais (UUID) ajudam contra enumeração, mas **não substituem** a checagem.
+
+## Controle C01 · Acesso
+
+Cruze organização, papel, objeto e operação. Inclua suporte delegado, anexos e exportações.
+
+### Evidência para revisão
+
+Matriz de acesso e testes de negação para duas organizações fictícias.
+
+Registre a referência da evidência, a revisão e o responsável. Sem comprovação, mantenha o controle pendente.

@@ -17,3 +17,13 @@ OWASP A05 (Injection) na edição 2025; clássico desde sempre.
   do usuário for requisito real.
 - Validar entrada por tipo/formato no servidor (allowlist, não blocklist).
 - CSP como camada extra (módulo 09), não como correção principal.
+
+## Controle C03 · Saída segura
+
+Distinga texto, atributo HTML, URL, script e planilha. Aplique codificação no destino e parametrização no acesso a dados.
+
+### Evidência para revisão
+
+Testes de renderização com texto sintético, incluindo exportações.
+
+Registre a referência da evidência, a revisão e o responsável. Sem comprovação, mantenha o controle pendente.

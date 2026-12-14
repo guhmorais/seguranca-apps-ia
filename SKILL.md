@@ -43,6 +43,26 @@ variação dessa regra quebrada.
 Escolha pelo pedido; se ambíguo entre orientação e auditoria completa, pergunte
 antes de criar arquivos.
 
+### Barreira de método (perguntar sempre que pedirem auditoria)
+
+Quando o pedido for auditar, revisar segurança ou pentest — e o método não
+estiver dito no pedido — pare e pergunte, antes de qualquer varredura:
+
+> "Qual método você quer?
+> **1. Direto (padrão)** — auditoria sem assinatura: varredura, revisão por
+> módulo e relatório simples. Rápido, para os seus projetos.
+> **2. Profissional formal** — escopo e revisão assinados, 30 controles,
+> parecer em PDF e pacote cifrado com indicadores. Para entregar a cliente
+> ou quando precisar provar autorização e resultado."
+
+Regras da barreira:
+- Se a pessoa já disse o método no pedido ("auditoria formal", "parecer
+  assinado", "só uma revisão rápida"), não pergunte de novo: obedeça.
+- Se responder só "audita" de novo ou não escolher, use o **Direto**.
+- A escolha vale para aquela auditoria; não vira padrão permanente sem a
+  pessoa pedir.
+- Orientação e pergunta pontual não passam pela barreira: responda direto.
+
 - **Orientação** — pergunta de segurança, revisão focada, triagem de um achado.
   Consulte só o módulo relevante em `modulos/`. Não rode auditoria completa.
 - **Rápido (pré-publicação)** — checklist dos 14 itens + scanner de segredos +
@@ -56,6 +76,11 @@ antes de criar arquivos.
   scripts de instalação, dependências, chamadas de rede, permissões pedidas.
 - **Seguro desde o início** — ao construir app novo: aplicar os módulos como
   requisitos (auth, RLS, segredos, rate limit) antes da primeira feature.
+- **Formal assinado (opcional)** — quando pedirem parecer formal: escopo e
+  revisão assinados com Ed25519, 30 controles de `controles.csv`, relatório
+  cifrado e indicadores via `scripts/auditoria.py` (guia em
+  `docs/guia-modo-formal.md`). É opção, não caminho único: o fluxo simples
+  continua padrão, e assinatura não substitui evidência verificada.
 - **Pentest autorizado (fase 1: varredura)** — somente com autorização
   escrita do dono e escopo registrado (`relatorio/modelo-escopo.md`).
   Orquestra scanners open source já instalados (Semgrep, Trivy, Nmap,
@@ -104,6 +129,8 @@ Consulte conforme a stack; não carregue todos sempre.
 | `modulos/11-upload-arquivos.md` | upload, PDF, imagem |
 | `modulos/12-logs-backup-operacao.md` | logs, backup, monitoramento, contas |
 | `modulos/13-pentest-autorizado.md` | teste ativo autorizado, escopo, scanners |
+| `modulos/14–30-*.md` | ameaças, API, cripto, LGPD, agentes/MCP, RAG, CI, nuvem, containers, OAuth, incidentes, continuidade, mobile, webhooks, SaaS, concorrência, governança |
+| `controles.csv` | matriz de 30 controles auditáveis (C01–C30), evidência esperada |
 
 Checklist executável: `checklist/checklist-auditoria.md`.
 Prompt para usar em outra IA: `prompts/prompt-auditoria.md`.

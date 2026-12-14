@@ -1,0 +1,12 @@
+{
+  "project": "demo",
+  "operator": "operador-01",
+  "approver": "revisor-02",
+  "contact": "plantao-01",
+  "ticket": "REV-001",
+  "root": "/srv/copia-autorizada",
+  "start": "2020-01-01T09:00:00+00:00",
+  "end": "2020-01-01T18:00:00+00:00",
+  "days": 14,
+  "mode": "local-read"
+}

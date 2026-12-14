@@ -15,3 +15,13 @@ OWASP A03 (Software Supply Chain Failures) na edição 2025.
 - Atualizar dependências com rotina (Dependabot/Renovate), lockfile versionado.
 - Revisar pacote novo antes de adicionar: dono, idade, downloads, scripts.
 - CI com menor privilégio; segredos de CI fora de PR de fork.
+
+## Controle C08 · Dependências
+
+Registre origem, versão, integridade, licença e manutenção. Gere inventário de componentes e revise atualizações com prazo e responsável.
+
+### Evidência para revisão
+
+SBOM e lockfile ligados ao commit avaliado.
+
+Registre a referência da evidência, a revisão e o responsável. Sem comprovação, mantenha o controle pendente.

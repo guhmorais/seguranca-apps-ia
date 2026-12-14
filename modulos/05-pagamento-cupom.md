@@ -18,3 +18,13 @@ O cliente só diz *o que* quer comprar, nunca *por quanto* nem *se pagou*.
   direta ao provedor; idempotência para webhook repetido não duplicar liberação.
 - Cupom: validação no servidor, uso único por usuário registrado, sem acumular.
 - Plano do usuário vem do banco, conferido no servidor a cada recurso pago.
+
+## Controle C05 · Pagamentos
+
+Vincule confirmação a pedido, moeda, valor e recebedor. Trate repetição e eventos fora de ordem de forma transacional.
+
+### Evidência para revisão
+
+Conciliação simulada incluindo estorno e confirmação duplicada.
+
+Registre a referência da evidência, a revisão e o responsável. Sem comprovação, mantenha o controle pendente.
