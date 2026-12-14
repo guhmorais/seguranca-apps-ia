@@ -1,35 +1,15 @@
-# Relatório de auditoria de segurança — <app>
+# Parecer de revisão local
 
-Data: <AAAA-MM-DD> · Escopo: <repo/pastas> · Modo: <rápido/completa/diff>
-Método: somente leitura. Nenhuma exploração executada.
+Registre projeto, versão, horário, aprovador, ticket, escopo, resumo executivo e limitações. Diferencie documentação fornecida, análise estática, teste local e evidência não disponível.
 
-## Veredito
-<Pode publicar / Corrija antes de publicar / Tire do ar até corrigir X> — 2–3 linhas.
+## Prioridades
 
-## Corrija primeiro
-1. <achado crítico/alto mais urgente>
-2. ...
+| ID | Estado | Impacto | Confiança | Evidência privada | Responsável | Prazo |
+|---|---|---|---|---|---|---|
+| C01 | PENDING | A avaliar | A avaliar | A obter | A definir | A combinar |
 
-## Achados
+Para cada falha explique a regra esperada, o comportamento observado, o impacto, o controle compensatório, a menor correção e a evidência exigida para encerramento. Registre candidatos separadamente e justifique controles inaplicáveis.
 
-### [C-1] <título curto> — Crítica (confiança: alta)
-- **Onde:** `arquivo:linha`
-- **Fronteira:** <quem ataca, o que ganha, por que o controle atual não segura>
-- **Evidência:** <trecho/resumo, sem segredo inteiro>
-- **Correção:** <menor correção eficaz, na causa raiz>
-- **Referência:** OWASP <Top 10/ASVS item> · módulo <NN>
+## Encerramento
 
-### [H-1] <título> — Alta (confiança: média)
-...
-
-## Candidatos a verificar
-- <suspeita sem evidência suficiente e o que falta para confirmar>
-
-## O que já está bom
-- <controles corretos encontrados — reforço positivo e baseline>
-
-## Hardening (opcional, defesa em profundidade)
-- <item baixo>
-
-## Não verificado
-- <fora do escopo/sem acesso: produção, infra, mobile, LGPD...>
+Liste arquivos omitidos, decisões externas pendentes, evolução, cobertura e riscos residuais. Registre destinatários e prazo de descarte. Não inclua segredos, dados pessoais ou trechos brutos de logs.

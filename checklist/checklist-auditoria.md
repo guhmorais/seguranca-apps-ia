@@ -5,6 +5,8 @@ com verificação/correção e as camadas extras assimiladas das fontes em
 `../CREDITS.md`. Marque item a item; "não se aplica" exige justificativa
 (ex.: sem upload, sem pagamento). Módulo de referência entre parênteses.
 
+Use evidências documentais e resultados de testes locais preexistentes. Não execute ações externas.
+
 ## Os 14 itens
 
 ### 1. Rota /admin acessível (módulo 01)
@@ -84,11 +86,11 @@ com verificação/correção e as camadas extras assimiladas das fontes em
 - [ ] Backup automático com restauração testada.
 - [ ] Alerta de anomalia (login admin novo, pico de custo/erro).
 
-## Veredito
-- [ ] Nenhum item crítico/alto aberto → pode publicar, com hardening agendado.
-- [ ] Item crítico aberto → corrigir antes de publicar/continuar no ar.
+## Parecer e governança
 
-## Pentest autorizado (opcional, módulo 13)
-- [ ] Autorização escrita do dono e escopo registrado (`../relatorio/modelo-escopo.md`).
-- [ ] Varredura rodada (`../scripts/pentest-autorizado.py`, simulação antes de executar).
-- [ ] Cada achado de ferramenta verificado humanamente antes de reportar.
+- [ ] Escopo e parecer assinados com aprovação independente e validade UTC.
+- [ ] Controles C01 a C30 classificados com base em evidências.
+- [ ] Exclusões, pendências, candidatos e erros registrados.
+- [ ] Inventário de dados e prazos de descarte validados.
+- [ ] Comparação com rodada anterior revisada quando aplicável.
+- [ ] Sem publicação automática. A decisão de produção exige revisão própria.

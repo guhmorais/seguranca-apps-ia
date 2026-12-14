@@ -62,6 +62,7 @@ def summarize(scope, result, review, label, previous=None):
         require(previous["project"] == scope["project"])
         require(previous["time"] < now.isoformat())
     changes = {}
+    resolved_hours = []
     for key, ctl in records.items():
         before = previous["controls"][key] if previous else {}
         old, new = before.get("state"), ctl["state"]
@@ -72,7 +73,15 @@ def summarize(scope, result, review, label, previous=None):
             change = "corrigido"
         else:
             change = "pendente" if new == "PENDING" else "sem transição confirmada"
-        changes[key] = dict(ctl, transition=change, ever_failed=ever or new == "FAIL")
+        opened = before.get("opened")
+        if new == "FAIL" and not opened:
+            opened = now.isoformat()
+        if new == "PASS" and opened:
+            elapsed = now - datetime.fromisoformat(opened)
+            resolved_hours.append(elapsed.total_seconds()/3600)
+            opened = None
+        changes[key] = dict(ctl, transition=change, ever_failed=ever or new == "FAIL",
+                            opened=opened)
     count = Counter(c["state"] for c in records.values())
     applicable = len(records) - count["NA"]
     coverage = round(100 * (count["PASS"] + count["FAIL"]) / applicable, 1) if applicable else 0
@@ -81,6 +90,9 @@ def summarize(scope, result, review, label, previous=None):
                 expires=int((now + timedelta(days=scope["days"])).timestamp()),
                 counts=dict(count), coverage=coverage, controls=changes,
                 severity=dict(Counter(c["severity"] for c in records.values() if c["state"] == "FAIL")),
+                previous_time=previous["time"] if previous else None,
+                reopened=sum(c["transition"] == "reaberto" for c in changes.values()),
+                mttr_hours=round(sum(resolved_hours)/len(resolved_hours), 2) if resolved_hours else None,
                 inventory=review["inventory"], scan=result)
 
 
@@ -93,6 +105,10 @@ def bundle(summary):
              (scan["read"], scan["skipped"], scan["excluded_dirs"]),
              "Candidatos locais: %d" % len(scan["alerts"]),
              "Escopo limitado à árvore lida. Histórico Git e serviços externos não avaliados."]
+    lines += ["Reabertos: %d | Tempo médio até confirmação da correção (h): %s" %
+              (summary["reopened"], summary["mttr_hours"] if summary["mttr_hours"] is not None else "sem dados"),
+              "Pendentes: %d | Inaplicáveis: %d" %
+              (summary["counts"].get("PENDING", 0), summary["counts"].get("NA", 0))]
     rows = [["ID", "Controle", "Estado", "Gravidade", "Confiança", "Responsável",
              "Prazo", "Evidência", "Evolução"]]
     results = []
@@ -127,7 +143,8 @@ def bundle(summary):
     th{background:#163550;color:white}tr.FAIL{background:#fee}tr.PENDING{background:#fff3dc}
     progress{accent-color:#007763;width:100%}div{overflow:auto}</style>"""
     dashboard += "<h1>" + html.escape(lines[1]) + "</h1><progress max=100 value=%s></progress>" % summary["coverage"]
-    dashboard += "".join("<p>"+html.escape(x)+"</p>" for x in lines[2:7])
+    dashboard += "".join("<p>"+html.escape(x)+"</p>" for x in lines[2:9])
+    dashboard += "<p>" + html.escape(" · ".join(f"{k}: {v}" for k,v in summary["severity"].items())) + "</p>"
     dashboard += "<div><table>"
     for i, row in enumerate(rows):
         tag = "td" if i else "th"

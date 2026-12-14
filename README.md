@@ -1,15 +1,65 @@
-# Segurança para Apps com IA — skill de auditoria
+# Segurança para Apps com IA · 2.0
 
-Repositório único que assimila o que importa das melhores skills e referências
-públicas de segurança de aplicações e transforma tudo numa skill instalável do
-Muse, em português, pensada para quem constrói app com IA (vibe coding:
-Lovable, v0, Bolt, Cursor, Claude, Replit etc.) e para auditoria de código em geral.
+Revisão defensiva em português para aplicações web, agentes e serviços de dados. O pacote combina um roteiro para IA, uma triagem local por padrões e um fluxo humano de avaliação assinada. Nenhuma chamada a modelos ou serviços externos é feita pelo núcleo.
 
-> **Aviso honesto:** nenhuma skill cobre "tudo". Segurança não é um estado que se
-> alcança e pronto: é defesa em camadas + manutenção contínua. Esta skill cobre
-> as falhas mais comuns e mais graves de apps web feitos com IA e o método para
-> auditá-las. Ela não substitui pentest profissional quando o sistema guarda
-> dinheiro ou dado sensível de cliente. Veja "Limitações" no fim.
+## Primeiros passos
+
+Use uma cópia confiável da ferramenta, separada do projeto em revisão. Trabalhe em Linux com Python 3.11 ou superior, usuário sem privilégios e uma cópia estável dos arquivos autorizados. A instalação de dependências requer acesso ao índice de pacotes ou a um espelho confiável.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install --only-binary=:all: -r requirements.txt
+python -I -m unittest discover -s tests -v
+python -I scripts/benchmark.py benchmark/exemplo.json
+```
+
+Para triagem manual em cópia própria, use `python -I scripts/scan-segredos.py /pasta/autorizada`. Esse utilitário avulso usa só a biblioteca padrão, não exige assinatura nem emite aprovação. A saída contém nomes relativos de arquivos e linhas, por isso mantenha o terminal e os registros privados.
+
+Para parecer formal siga o **[passo a passo da versão 2.0](docs/guia-v2.md)**. O fluxo exige escopo e revisão assinados e produz um pacote privado com PDF executivo, Markdown técnico, painel HTML, CSV, JSON e SARIF.
+
+## Escolha o fluxo
+
+| Objetivo | Entrada |
+|---|---|
+| Entender a metodologia | [SKILL.md](SKILL.md) |
+| Usar com outra IA em ambiente aprovado | [Prompt portátil](prompts/prompt-auditoria.md) |
+| Revisão rápida | [Checklist](checklist/checklist-auditoria.md) |
+| Revisar controles e evidências | [Matriz de 30 controles](controles.csv) |
+| Planejar uma revisão | [Modelo de escopo](relatorio/modelo-escopo.md) |
+| Documentar decisões | [Modelo técnico](relatorio/modelo-relatorio.md) |
+| Migrar da versão anterior | [Mudanças e limites](docs/plano-pentest.md) |
+| Comunicar um problema | [Política de segurança](SECURITY.md) |
+
+### Instalação opcional no Muse
+
+Para ambientes que usam a pasta abaixo, instale em diretório novo. Confira a descoberta da skill no seu cliente. O fluxo Python é independente do Muse.
+
+```bash
+dest="$HOME/workspace/custom-skills/seguranca-apps-ia-v2"
+mkdir -p "$(dirname "$dest")" && mkdir -m 700 "$dest" &&
+cp -R SKILL.md skill.yaml controles.csv README.md LICENSE CREDITS.md SECURITY.md requirements.txt modulos checklist prompts relatorio scripts docs benchmark tests "$dest/"
+```
+
+## Como interpretar os resultados
+
+| Saída | Código | Significado |
+|---|---:|---|
+| NO_MATCH | 0 | Triagem sem correspondências nos arquivos lidos |
+| APPROVED | 0 | Parecer assinado dentro do escopo revisado |
+| FINDINGS | 1 | Candidato local ou falha de controle |
+| INCOMPLETE | 2 | Arquivos omitidos, árvore vazia ou controle obrigatório pendente |
+| ERROR | 3 | Entrada ou processamento inválido |
+| BLOCKED | 4 | Política ou autorização recusada |
+
+O rascunho reflete somente a leitura local. A CLI também usa código 2 para erro de sintaxe dos argumentos. Se houver omissão e alerta ao mesmo tempo, a cobertura incompleta tem precedência e o alerta permanece no JSON.
+
+### Limites
+
+- Exclui diretórios .git, .venv, venv, vendor, node_modules e __pycache__. A contagem de exclusões é separada. O histórico Git, serviços publicados e dependências instaladas não são certificados.
+- A triagem lê texto UTF-8 até 1.000.000 bytes por arquivo. Links, arquivos especiais, binários e erros ficam como omissões. Orçamento de 25 mil entradas de arquivos, aproximadamente 250 MB de leitura, 60 níveis e mil alertas. Use cópia imutável em ambiente isolado. Não há sandbox de sistema operacional embutida.
+- A matriz associa temas a capítulos do ASVS 5.0.0. Não equivale à verificação de todos os requisitos do padrão. A indicação de stack por palavras e manifestos é apenas uma pista.
+- O parecer depende da veracidade das referências assinadas. Não libera deploy, não mede conformidade legal e não garante ausência de problemas. O utilitário legado de execução externa sempre retorna BLOCKED.
 
 ## O que veio de cada fonte
 
@@ -23,120 +73,3 @@ Lovable, v0, Bolt, Cursor, Claude, Replit etc.) e para auditoria de código em g
 | Checklist local do Gustavo (14 itens) | Módulo `checklist/` — os 14 testes clássicos em app feito com IA, expandidos com as camadas extras |
 
 Detalhes e licenças em [CREDITS.md](CREDITS.md).
-
-## Arquitetura
-
-```
-seguranca-apps-ia/
-├── README.md                  ← este arquivo
-├── SKILL.md                   ← skill principal: orquestra a auditoria
-├── skill.yaml                 ← metadados da skill (Muse)
-├── LICENSE                    ← MIT (conteúdo próprio)
-├── CREDITS.md                 ← fontes, licenças e atribuições
-├── modulos/                   ← conhecimento por tema (reescrito, pt-BR)
-│   ├── 01-controle-de-acesso.md
-│   ├── 02-autenticacao-sessao.md
-│   ├── 03-injecao-xss.md
-│   ├── 04-segredos.md
-│   ├── 05-pagamento-cupom.md
-│   ├── 06-ia-prompt-injection.md
-│   ├── 07-baas-supabase-firebase.md
-│   ├── 08-dependencias-supply-chain.md
-│   ├── 09-headers-configuracao.md
-│   ├── 10-rate-limit-abuso.md
-│   ├── 11-upload-arquivos.md
-│   ├── 12-logs-backup-operacao.md
-│   └── 13-pentest-autorizado.md
-├── docs/
-│   └── plano-pentest.md       ← evolução p/ pentest: 7 blocos, fases
-├── checklist/
-│   └── checklist-auditoria.md ← os 14 itens + camadas extras, marcável
-├── prompts/
-│   └── prompt-auditoria.md    ← prompt pronto p/ colar em qualquer IA
-├── relatorio/
-│   ├── modelo-relatorio.md    ← modelo de relatório de achados
-│   └── modelo-escopo.md       ← escopo de pentest autorizado (preencher antes)
-└── scripts/
-    ├── scan-segredos.py       ← scanner próprio, somente leitura
-    └── pentest-autorizado.py  ← orquestra scanners (Semgrep, Trivy, Nmap,
-                                 testssl.sh, ZAP baseline, Nuclei) com trava
-                                 de autorização + escopo; simula por padrão
-```
-
-A ideia: a `SKILL.md` é o **orquestrador** (método, modos, regras de evidência);
-os **módulos** são o conhecimento que ela consulta conforme a stack do app;
-o **checklist** é a versão executável/manual; o **prompt** funciona fora daqui,
-em qualquer IA; o **script** faz a varredura mecânica de segredos.
-
-## Como instalar como skill do Muse
-
-Neste ambiente, skills próprias ficam em `~/workspace/custom-skills/<nome>/`:
-
-```bash
-mkdir -p ~/workspace/custom-skills/seguranca-apps-ia
-cp SKILL.md skill.yaml ~/workspace/custom-skills/seguranca-apps-ia/
-cp -r modulos checklist prompts relatorio scripts docs \
-  ~/workspace/custom-skills/seguranca-apps-ia/
-```
-
-Depois confirme que ela aparece na busca de skills do Muse
-(`muse.skill_search` com "segurança auditoria app IA").
-
-## Como usar
-
-Peça em linguagem natural, por exemplo:
-
-- "Audita a segurança deste projeto" → modo auditoria completa (somente leitura)
-- "Revisão rápida de segurança antes de publicar" → modo rápido (checklist + scanner)
-- "Revisa a segurança deste diff/PR" → modo revisão de mudança
-- "Esse app que baixei é seguro pra rodar?" → modo intake de repositório desconhecido
-- "Como protejo o RLS do Supabase?" → modo orientação (consulta o módulo 07)
-- "Roda um pentest no meu app" → modo pentest autorizado: exige autorização
-  escrita e escopo registrado; varredura com scanners open source já
-  instalados (nunca baixa binário automaticamente). Plano completo em
-  [docs/plano-pentest.md](docs/plano-pentest.md)
-
-Regras que a skill segue sempre:
-
-1. **Somente leitura por padrão.** Nada de explorar, brute-force ou tocar produção.
-2. **Evidência antes de afirmação.** Achado só entra no relatório com arquivo/trecho
-   e caminho de exploração plausível; o resto vira "candidato a verificar".
-3. **Nunca reproduzir segredo inteiro** no relatório (só tipo e localização).
-4. **Prioridade ≠ certeza.** Severidade e confiança são eixos separados.
-5. **Menor correção eficaz**, na causa raiz (servidor), não no sintoma (front-end).
-
-## Ferramentas do pentest autorizado (fase 1)
-
-O orquestrador `scripts/pentest-autorizado.py` chama scanners open source
-**já instalados** — nunca baixa binário automaticamente. Instale somente de
-fontes oficiais, de preferência em espaço do usuário (`~/workspace/tools/bin/`,
-que o orquestrador encontra sozinho; ou qualquer diretório no seu `PATH`):
-
-| Ferramenta | Fonte oficial | Versão testada |
-|---|---|---|
-| Semgrep | PyPI (`pip install semgrep` num venv) | 1.189.0 |
-| Trivy | releases `aquasecurity/trivy` no GitHub (conferir checksum) | 0.77.0 |
-| Nuclei | releases `projectdiscovery/nuclei` no GitHub (conferir checksum; templates oficiais com `nuclei -update-templates`) | 3.11.1 |
-| Nmap | pacote do sistema (`sudo apt install nmap`) ou pacotes oficiais extraídos em espaço do usuário | 7.94 |
-| testssl.sh | clone de `drwetter/testssl.sh` (precisa de `hexdump`) | 3.3dev |
-| OWASP ZAP | releases `zaproxy/zaproxy` no GitHub (precisa de Java 17+; testado com Temurin JRE 21) | 2.17.1 |
-
-Notas de uso: na primeira execução o Trivy baixa o banco de vulnerabilidades,
-o Semgrep baixa as regras `p/default` e o Nuclei usa os templates oficiais —
-tudo das fontes dos próprios projetos. Ferramenta ausente é pulada com
-instrução de instalação. As três travas continuam obrigatórias: autorização
-declarada, alvo exato no arquivo de escopo e simulação por padrão.
-
-## Limitações (o que ficou de fora)
-
-- **Pentest só na fase 1 (varredura orquestrada) e só com autorização +
-  escopo.** DAST ativo profundo, infra/rede, lógica de negócio executada,
-  mobile/API a fundo e LGPD são fases seguintes do
-  [plano](docs/plano-pentest.md), ainda não implementadas.
-- **Não cobre** segurança de rede/infra profunda (firewall, segmentação), binários/
-  memória (C/C++), mobile nativo a fundo, nem conformidade legal (LGPD é tema próprio).
-- **Não garante ausência de brechas.** Cobre as classes de falha mais comuns e graves;
-  falha nova aparece toda semana — rode de novo a cada mudança relevante e mantenha
-  dependências atualizadas.
-- Conteúdo das fontes foi **assimilado e reescrito**; para profundidade máxima, siga
-  os links em [CREDITS.md](CREDITS.md) (OWASP ASVS e Cheat Sheets são a referência).

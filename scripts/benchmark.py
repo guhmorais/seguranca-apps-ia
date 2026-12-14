@@ -7,17 +7,22 @@ from math import isfinite
 
 def measure(truth, predictions):
     ids = set(truth)
-    assert_bool = lambda value: type(value) is bool
+    def assert_bool(value):
+        return type(value) is bool
     if not ids or not predictions or not all(map(assert_bool, truth.values())):
         raise ValueError
     tp = fp = fn = tn = missing = 0
-    cost = seconds = 0
+    cost = seconds = supported = 0
     for run in predictions:
         answers = run["answers"]
         if set(answers) - ids or not all(map(assert_bool, answers.values())):
             raise ValueError
         if not all(isfinite(run[k]) and run[k] >= 0 for k in ("cost", "seconds")):
             raise ValueError
+        refs = run.get("verified_refs", [])
+        if not isinstance(refs,list) or not set(refs) <= set(answers):
+            raise ValueError
+        supported += len(set(refs))
         cost += run["cost"]
         seconds += run["seconds"]
         for key, expected in truth.items():
@@ -36,6 +41,7 @@ def measure(truth, predictions):
                 precision=ratio(tp, tp+fp), recall=ratio(tp, tp+fn),
                 coverage=1-missing/(len(ids)*len(predictions)),
                 consistency=ratio(stable, len(ids)) if len(predictions) > 1 else None,
+                evidence_rate=ratio(supported, len(ids)*len(predictions)-missing),
                 cost=cost, seconds=seconds)
 
 

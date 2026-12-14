@@ -127,6 +127,7 @@ class TestV2(unittest.TestCase):
         c.update(state="PASS",severity="",confidence="",due="")
         b = report(a)
         self.assertEqual(b["controls"]["C01"]["transition"], "corrigido")
+        self.assertIsNotNone(b["mttr_hours"])
         c.update(failure)
         self.assertEqual(report(b)["controls"]["C01"]["transition"], "reaberto")
 

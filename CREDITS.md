@@ -2,8 +2,7 @@
 
 Este repositório é uma **assimilação reescrita em pt-BR**: método, estrutura e
 conhecimento foram estudados nas fontes abaixo e reescritos com palavras
-próprias. Nenhum código de terceiros foi copiado; o único script
-(`scripts/scan-segredos.py`) é original. Onde uma fonte é citada como
+próprias. Nenhum código de terceiros foi copiado; os scripts locais são originais. Onde uma fonte é citada como
 referência de aprofundamento, o conteúdo completo permanece no original.
 
 ## Fontes estudadas
@@ -57,3 +56,5 @@ referência de aprofundamento, o conteúdo completo permanece no original.
 - OWASP API Security Top 10: https://owasp.org/API-Security/
 - OWASP Top 10 para LLMs: https://genai.owasp.org/llm-top-10/
 - OWASP Cheat Sheet Series: https://cheatsheetseries.owasp.org
+
+A matriz 2.0 usa referências temáticas ao [ASVS 5.0.0](https://asvs.owasp.org/). Os critérios internos são próprios. Dependências externas seguem suas licenças.
