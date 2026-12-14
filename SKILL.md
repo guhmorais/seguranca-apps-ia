@@ -43,6 +43,26 @@ variação dessa regra quebrada.
 Escolha pelo pedido; se ambíguo entre orientação e auditoria completa, pergunte
 antes de criar arquivos.
 
+### Barreira de método (perguntar sempre que pedirem auditoria)
+
+Quando o pedido for auditar, revisar segurança ou pentest — e o método não
+estiver dito no pedido — pare e pergunte, antes de qualquer varredura:
+
+> "Qual método você quer?
+> **1. Direto (padrão)** — auditoria sem assinatura: varredura, revisão por
+> módulo e relatório simples. Rápido, para os seus projetos.
+> **2. Profissional formal** — escopo e revisão assinados, 30 controles,
+> parecer em PDF e pacote cifrado com indicadores. Para entregar a cliente
+> ou quando precisar provar autorização e resultado."
+
+Regras da barreira:
+- Se a pessoa já disse o método no pedido ("auditoria formal", "parecer
+  assinado", "só uma revisão rápida"), não pergunte de novo: obedeça.
+- Se responder só "audita" de novo ou não escolher, use o **Direto**.
+- A escolha vale para aquela auditoria; não vira padrão permanente sem a
+  pessoa pedir.
+- Orientação e pergunta pontual não passam pela barreira: responda direto.
+
 - **Orientação** — pergunta de segurança, revisão focada, triagem de um achado.
   Consulte só o módulo relevante em `modulos/`. Não rode auditoria completa.
 - **Rápido (pré-publicação)** — checklist dos 14 itens + scanner de segredos +
