@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install --only-binary=:all: -r requirements.txt
+      - run: "python -m pip install --only-binary=:all: -r requirements.txt"
       - run: python -I -m unittest discover -s tests -v
       - run: python -I scripts/benchmark.py benchmark/exemplo.json
       - run: python -I scripts/scan-segredos.py . > /dev/null
