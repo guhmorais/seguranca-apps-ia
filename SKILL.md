@@ -56,6 +56,11 @@ antes de criar arquivos.
   scripts de instalação, dependências, chamadas de rede, permissões pedidas.
 - **Seguro desde o início** — ao construir app novo: aplicar os módulos como
   requisitos (auth, RLS, segredos, rate limit) antes da primeira feature.
+- **Formal assinado (opcional)** — quando pedirem parecer formal: escopo e
+  revisão assinados com Ed25519, 30 controles de `controles.csv`, relatório
+  cifrado e indicadores via `scripts/auditoria.py` (guia em
+  `docs/guia-modo-formal.md`). É opção, não caminho único: o fluxo simples
+  continua padrão, e assinatura não substitui evidência verificada.
 - **Pentest autorizado (fase 1: varredura)** — somente com autorização
   escrita do dono e escopo registrado (`relatorio/modelo-escopo.md`).
   Orquestra scanners open source já instalados (Semgrep, Trivy, Nmap,
@@ -104,6 +109,8 @@ Consulte conforme a stack; não carregue todos sempre.
 | `modulos/11-upload-arquivos.md` | upload, PDF, imagem |
 | `modulos/12-logs-backup-operacao.md` | logs, backup, monitoramento, contas |
 | `modulos/13-pentest-autorizado.md` | teste ativo autorizado, escopo, scanners |
+| `modulos/14–30-*.md` | ameaças, API, cripto, LGPD, agentes/MCP, RAG, CI, nuvem, containers, OAuth, incidentes, continuidade, mobile, webhooks, SaaS, concorrência, governança |
+| `controles.csv` | matriz de 30 controles auditáveis (C01–C30), evidência esperada |
 
 Checklist executável: `checklist/checklist-auditoria.md`.
 Prompt para usar em outra IA: `prompts/prompt-auditoria.md`.

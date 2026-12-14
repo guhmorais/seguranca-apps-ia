@@ -15,3 +15,13 @@ Segurança também é conseguir perceber e se recuperar.
 - Backup automático com retenção e **teste de restauração** periódico.
 - 2FA em tudo que controla deploy/dado; menor privilégio por pessoa/serviço.
 - Alerta simples para anomalia (login admin novo, pico de erro/custo).
+
+## Controle C12 · Operação
+
+Defina acesso, retenção, integridade, horário e minimização dos logs. Inclua falhas sem dados brutos e alertas acionáveis.
+
+### Evidência para revisão
+
+Amostra sanitizada e registro de restauração controlada.
+
+Registre a referência da evidência, a revisão e o responsável. Sem comprovação, mantenha o controle pendente.

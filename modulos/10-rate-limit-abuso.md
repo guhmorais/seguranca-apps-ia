@@ -10,3 +10,13 @@
 - Rate limit por conta **e** por IP nos pontos sensíveis; backoff progressivo.
 - Teto de gasto/uso por usuário em recurso de IA e envio de mensagens.
 - Alertas de anomalia (pico de erro de login, de custo, de cadastro).
+
+## Controle C10 · Consumo
+
+Estabeleça cotas por usuário e organização, teto financeiro e política de indisponibilidade do limitador distribuído.
+
+### Evidência para revisão
+
+Testes unitários de orçamento e alertas com custo simulado.
+
+Registre a referência da evidência, a revisão e o responsável. Sem comprovação, mantenha o controle pendente.

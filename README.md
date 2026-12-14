@@ -46,9 +46,15 @@ seguranca-apps-ia/
 │   ├── 10-rate-limit-abuso.md
 │   ├── 11-upload-arquivos.md
 │   ├── 12-logs-backup-operacao.md
-│   └── 13-pentest-autorizado.md
+│   ├── 13-pentest-autorizado.md
+│   └── 14–30-*.md             ← ameaças, API, cripto, LGPD, agentes/MCP,
+│                                 RAG, CI, nuvem, containers, OAuth,
+│                                 incidentes, continuidade, mobile,
+│                                 webhooks, SaaS, concorrência, governança
+├── controles.csv              ← matriz de 30 controles auditáveis (C01–C30)
 ├── docs/
-│   └── plano-pentest.md       ← evolução p/ pentest: 7 blocos, fases
+│   ├── plano-pentest.md       ← evolução p/ pentest: 7 blocos, fases
+│   └── guia-modo-formal.md    ← modo formal opcional (escopo assinado)
 ├── checklist/
 │   └── checklist-auditoria.md ← os 14 itens + camadas extras, marcável
 ├── prompts/
@@ -56,11 +62,17 @@ seguranca-apps-ia/
 ├── relatorio/
 │   ├── modelo-relatorio.md    ← modelo de relatório de achados
 │   └── modelo-escopo.md       ← escopo de pentest autorizado (preencher antes)
+├── benchmark/                 ← EXPERIMENTO de medição (não é avaliação)
 └── scripts/
-    ├── scan-segredos.py       ← scanner próprio, somente leitura
-    └── pentest-autorizado.py  ← orquestra scanners (Semgrep, Trivy, Nmap,
-                                 testssl.sh, ZAP baseline, Nuclei) com trava
-                                 de autorização + escopo; simula por padrão
+    ├── scan-segredos.py       ← scanner próprio, somente leitura endurecida
+    ├── local_scan.py          ← leitura local segura (sem symlink/especial)
+    ├── pentest-autorizado.py  ← orquestra scanners (Semgrep, Trivy, Nmap,
+    │                             testssl.sh, ZAP baseline, Nuclei) com trava
+    │                             de autorização + escopo; simula por padrão
+    └── auditoria.py, policy.py, reports.py
+                               ← modo formal OPCIONAL: escopo/revisão
+                                 assinados (Ed25519), relatórios cifrados
+                                 e indicadores (cobertura, MTTR, reabertos)
 ```
 
 A ideia: a `SKILL.md` é o **orquestrador** (método, modos, regras de evidência);
@@ -75,7 +87,7 @@ Neste ambiente, skills próprias ficam em `~/workspace/custom-skills/<nome>/`:
 ```bash
 mkdir -p ~/workspace/custom-skills/seguranca-apps-ia
 cp SKILL.md skill.yaml ~/workspace/custom-skills/seguranca-apps-ia/
-cp -r modulos checklist prompts relatorio scripts docs \
+cp -r modulos checklist prompts relatorio scripts docs controles.csv \
   ~/workspace/custom-skills/seguranca-apps-ia/
 ```
 
@@ -91,6 +103,10 @@ Peça em linguagem natural, por exemplo:
 - "Revisa a segurança deste diff/PR" → modo revisão de mudança
 - "Esse app que baixei é seguro pra rodar?" → modo intake de repositório desconhecido
 - "Como protejo o RLS do Supabase?" → modo orientação (consulta o módulo 07)
+- "Quero o parecer formal assinado" → modo formal opcional: escopo e revisão
+  assinados com Ed25519, relatório cifrado e indicadores. Guia em
+  [docs/guia-modo-formal.md](docs/guia-modo-formal.md). Requer
+  `pip install -r requirements.txt` num venv. O fluxo simples continua o padrão.
 - "Roda um pentest no meu app" → modo pentest autorizado: exige autorização
   escrita e escopo registrado; varredura com scanners open source já
   instalados (nunca baixa binário automaticamente). Plano completo em

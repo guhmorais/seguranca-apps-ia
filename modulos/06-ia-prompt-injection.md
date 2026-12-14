@@ -19,3 +19,13 @@ OWASP Top 10 para LLMs: prompt injection é o item nº 1.
   do usuário; tratar saída do modelo como entrada não confiável.
 - RAG com filtro por dono/tenant na busca, igual a qualquer consulta (módulo 01).
 - Rate limit e teto de gasto por usuário/IP no endpoint de IA (módulo 10).
+
+## Controle C06 · IA generativa
+
+Separe instruções de documentos, e-mails e anexos. Minimize dados enviados, valide a resposta por esquema e exija fontes para decisões. Não coloque segredos no prompt.
+
+### Evidência para revisão
+
+Mapa de provedores, retenção, revisão humana e teste de resposta sem fonte.
+
+Registre a referência da evidência, a revisão e o responsável. Sem comprovação, mantenha o controle pendente.
