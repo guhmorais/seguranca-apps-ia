@@ -31,7 +31,7 @@ seguranca-apps-ia/
 ├── README.md                  ← este arquivo
 ├── SKILL.md                   ← skill principal: orquestra a auditoria
 ├── skill.yaml                 ← metadados da skill (Muse)
-├── LICENSE                    ← MIT (conteúdo próprio)
+├── LICENSE                    ← CC BY-NC-SA 4.0 (conteúdo próprio)
 ├── CREDITS.md                 ← fontes, licenças e atribuições
 ├── modulos/                   ← conhecimento por tema (reescrito, pt-BR)
 │   ├── 01-controle-de-acesso.md
@@ -156,3 +156,17 @@ declarada, alvo exato no arquivo de escopo e simulação por padrão.
   dependências atualizadas.
 - Conteúdo das fontes foi **assimilado e reescrito**; para profundidade máxima, siga
   os links em [CREDITS.md](CREDITS.md) (OWASP ASVS e Cheat Sheets são a referência).
+
+## Licença
+
+O conteúdo próprio deste repositório é licenciado sob
+[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/):
+uso, cópia e adaptação livres **sem fins comerciais** (incluindo venda por
+terceiros), com crédito ao autor e compartilhamento das adaptações sob a
+mesma licença. Texto legal completo em [LICENSE](LICENSE). As fontes
+assimiladas mantêm suas próprias licenças — ver [CREDITS.md](CREDITS.md).
+
+> Troca de licença em 14/12/2026: até essa data o repositório era oferecido
+> sob MIT; cópias obtidas antes mantêm os direitos da MIT. A partir de
+> 14/12/2026, vale a CC BY-NC-SA 4.0.

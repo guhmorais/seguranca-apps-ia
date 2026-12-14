@@ -5,6 +5,13 @@ conhecimento foram estudados nas fontes abaixo e reescritos com palavras
 próprias. Nenhum código de terceiros foi copiado; os scripts locais são originais. Onde uma fonte é citada como
 referência de aprofundamento, o conteúdo completo permanece no original.
 
+## Licença deste repositório
+
+O conteúdo próprio é licenciado sob **CC BY-NC-SA 4.0** (uso livre sem fins
+comerciais, com crédito e compartilhamento sob a mesma licença), desde
+14/12/2026 — antes era MIT, e cópias obtidas antes mantêm aqueles direitos.
+As fontes abaixo mantêm suas próprias licenças.
+
 ## Fontes estudadas
 
 ### 1. Cloudflare — security-audit-skill
