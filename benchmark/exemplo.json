@@ -1,0 +1,4 @@
+[
+ {"answers":{"A":true,"B":false,"C":true,"D":false,"E":true,"F":false},"cost":0,"seconds":1},
+ {"answers":{"A":true,"B":false,"C":false,"D":false,"E":true},"cost":0,"seconds":1}
+]

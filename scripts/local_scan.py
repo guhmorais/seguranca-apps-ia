@@ -1,4 +1,5 @@
 """Leitura local POSIX com descritores relativos. Nunca retorna conteúdo."""
+import hashlib
 import os
 import re
 import stat
@@ -35,6 +36,7 @@ def status(result):
 def scan(root):
     r = dict(read=0, skipped=0, excluded_dirs=0, bytes=0, error=False,
              reasons={}, alerts=[], signals=[], manifests=[])
+    digest = hashlib.sha256()
     def skip(reason):
         r["skipped"] += 1
         r["reasons"][reason] = r["reasons"].get(reason, 0) + 1
@@ -58,6 +60,8 @@ def scan(root):
             return skip("binary")
         text = data.decode("utf-8")
         r["read"] += 1
+        digest.update(hashlib.sha256(location.encode()).digest())
+        digest.update(hashlib.sha256(data).digest())
         if name in {"requirements.txt", "package.json", "pyproject.toml", "go.mod",
                     "Cargo.toml", "package-lock.json", "Dockerfile", "firebase.json"}:
             r["manifests"].append(location)
@@ -112,4 +116,5 @@ def scan(root):
                     skip("unreadable")
     except (OSError, ValueError, RecursionError):
         r["error"] = True
+    r["digest"] = digest.hexdigest()
     return r
