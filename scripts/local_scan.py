@@ -33,7 +33,7 @@ def status(result):
     return "NO_MATCH", 0
 
 
-def scan(root):
+def scan(root, *, snapshot=None):
     r = dict(read=0, skipped=0, excluded_dirs=0, bytes=0, error=False,
              reasons={}, alerts=[], signals=[], manifests=[])
     digest = hashlib.sha256()
@@ -59,6 +59,11 @@ def scan(root):
         if b"\0" in data:
             return skip("binary")
         text = data.decode("utf-8")
+        if snapshot is not None:
+            destination = snapshot / location
+            destination.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            with destination.open("xb") as output:
+                output.write(data)
         r["read"] += 1
         digest.update(hashlib.sha256(location.encode()).digest())
         digest.update(hashlib.sha256(data).digest())

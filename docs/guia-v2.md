@@ -109,3 +109,19 @@ python -I scripts/benchmark.py benchmark/exemplo.json
 ```
 
 O resultado informa precisão, sensibilidade, cobertura, consistência entre rodadas, positivos e negativos incorretos, custo, tempo e proporção de respostas com referências conferidas. Ausência de resposta positiva esperada conta como omissão e falso negativo. O exemplo é sintético e não avalia nenhum modelo comercial. Compare modelos com os mesmos casos e condições.
+
+## 9. Análises locais complementares
+
+Use o escopo assinado, o operador e as variáveis da etapa 3. O orquestrador aceita o scanner próprio e instalações confiáveis de Semgrep e Trivy encontradas em ~/workspace/tools/bin ou em diretórios absolutos do PATH. Confira a procedência dos binários, das regras e do cache. Mantenha todos fora da árvore em análise. Use uma conta isolada com armazenamento temporário privado, espaço limitado e saída de rede bloqueada pelo ambiente. As opções de operação local não constituem uma barreira de rede.
+
+```bash
+python -I scripts/pentest-autorizado.py --alvo "$APP" --escopo "$P/escopo.assinado" \
+  --operador operador-01 --chave-publica "$PUB" --confirmo-autorizacao \
+  --ferramentas scan-segredos,semgrep,trivy \
+  --regras "$P/regras-revisadas.yml" --cache-trivy "$HOME/.cache/trivy" \
+  --saida "$P/resumo-local"
+```
+
+A simulação apenas valida a autorização e lista os componentes selecionados. Adicione `--executar` para processar a cópia local. Para usar apenas o scanner próprio, selecione `--ferramentas scan-segredos`. O Semgrep precisa de um arquivo de regras local aprovado. O Trivy precisa de cache previamente preparado e atualizado pela equipe. Não há instalação automática ou atualização de bases pelo script.
+
+A pasta de saída deve ser nova. O resumo JSON contém contagens e estados sem logs brutos. A cópia temporária dos textos aceitos e as saídas intermediárias são privadas e removidas ao final normal. Em caso de interrupção abrupta, verifique resíduos no diretório temporário. Os filtros de cada ferramenta podem limitar a cobertura. NO_MATCH não implica revisão completa. Falta de ferramenta ou insumo gera INCOMPLETE e erro de execução retorna ERROR. A triagem complementar é separada do parecer formal. Registre o resumo como evidência no ticket pertinente antes de assinar.

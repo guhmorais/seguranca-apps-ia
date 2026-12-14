@@ -145,10 +145,10 @@ class TestV2(unittest.TestCase):
             write_new(self.sample, b"unexpected")
         self.assertEqual(self.sample.read_text(), "texto")
 
-    def test_disabled(self):
+    def test_requires_arguments(self):
         r = subprocess.run([sys.executable, "-I", BASE/"scripts/pentest-autorizado.py"],
                            capture_output=True)
-        self.assertEqual(r.returncode, 4)
+        self.assertEqual(r.returncode, 2)
 
     def test_catalog(self):
         self.assertEqual(len(CONTROLS), 30)

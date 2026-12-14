@@ -59,7 +59,7 @@ O rascunho reflete somente a leitura local. A CLI também usa código 2 para err
 - Exclui diretórios .git, .venv, venv, vendor, node_modules e __pycache__. A contagem de exclusões é separada. O histórico Git, serviços publicados e dependências instaladas não são certificados.
 - A triagem lê texto UTF-8 até 1.000.000 bytes por arquivo. Links, arquivos especiais, binários e erros ficam como omissões. Orçamento de 25 mil entradas de arquivos, aproximadamente 250 MB de leitura, 60 níveis e mil alertas. Use cópia imutável em ambiente isolado. Não há sandbox de sistema operacional embutida.
 - A matriz associa temas a capítulos do ASVS 5.0.0. Não equivale à verificação de todos os requisitos do padrão. A indicação de stack por palavras e manifestos é apenas uma pista.
-- O parecer depende da veracidade das referências assinadas. Não libera deploy, não mede conformidade legal e não garante ausência de problemas. O utilitário legado de execução externa sempre retorna BLOCKED.
+- O parecer depende da veracidade das referências assinadas. Não libera deploy, não mede conformidade legal e não garante ausência de problemas. O [orquestrador local](docs/guia-v2.md#9-análises-locais-complementares) aceita Semgrep, Trivy e scan-segredos com escopo assinado.
 
 ## O que veio de cada fonte
 

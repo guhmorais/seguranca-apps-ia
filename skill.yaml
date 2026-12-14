@@ -1,5 +1,5 @@
 name: "seguranca-apps-ia"
 title: "Segurança para Apps com IA 2.0"
-description: "Revisão defensiva de apps web, IA, Firebase e Supabase. Modos de orientação, revisão rápida, auditoria completa local, revisão de diff, intake de repositório, seguro desde o início e governança de escopo. 30 controles, relatórios privados e triagem local. Execução externa bloqueada."
+description: "Revisão defensiva de apps web, IA, Firebase e Supabase. Modos de orientação, revisão rápida, auditoria completa local, revisão de diff, intake de repositório, seguro desde o início e governança de escopo. 30 controles, relatórios privados e triagem local. Orquestração local de Semgrep, Trivy e scan-segredos. Sem alvos de rede."
 category: "Work and knowledge"
 include_in_prompt: true
