@@ -7,7 +7,7 @@ APIs, pagamentos Pix/cartão e recursos de LLM.
 Assimilada de fontes públicas (Cloudflare security-audit-skill, MIT;
 owasp-security-audit-skill, Apache-2.0; software-audit-skill, MIT; OWASP Cheat
 Sheet Series, CC BY-SA) e reescrita em pt-BR. Atribuições em `CREDITS.md` do
-repositório `~/workspace/seguranca-apps-ia/`. Onde este texto conflitar com as
+deste repositório. Onde este texto conflitar com as
 regras de segurança do ambiente, valem as regras do ambiente.
 
 ## Regra central

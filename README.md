@@ -20,7 +20,7 @@ Lovable, v0, Bolt, Cursor, Claude, Replit etc.) e para auditoria de código em g
 | [luigimorel/software-audit-skill](https://github.com/luigimorel/software-audit-skill) (MIT) | Regra central "nunca confie no cliente", categorias práticas pré-produção (dinheiro/preço, BaaS, rate limit), formato de relatório com veredito e "corrija primeiro" |
 | [OWASP CheatSheetSeries](https://github.com/OWASP/CheatSheetSeries) (CC BY-SA 4.0) | Base de conhecimento por tema (autenticação, sessão, XSS, upload, senhas...), resumida com atribuição — conteúdo completo no site oficial |
 | [qazbnm456/awesome-web-security](https://github.com/qazbnm456/awesome-web-security) (sem licença declarada) | Apenas referência/link para aprofundamento; nada copiado |
-| Checklist local do Gustavo (14 itens) | Módulo `checklist/` — os 14 testes clássicos em app feito com IA, expandidos com as camadas extras |
+| Checklist de testes em apps feitos com IA (14 itens) | Módulo `checklist/` — os 14 testes clássicos em app feito com IA, expandidos com as camadas extras |
 
 Detalhes e licenças em [CREDITS.md](CREDITS.md).
 
@@ -82,19 +82,22 @@ os **módulos** são o conhecimento que ela consulta conforme a stack do app;
 o **checklist** é a versão executável/manual; o **prompt** funciona fora daqui,
 em qualquer IA; o **script** faz a varredura mecânica de segredos.
 
-## Como instalar como skill do Muse
+## Como instalar
 
-Neste ambiente, skills próprias ficam em `~/workspace/custom-skills/<nome>/`:
+A skill é uma pasta de arquivos Markdown com metadados em `skill.yaml` —
+não há build nem dependência para instalar o conteúdo.
 
-```bash
-mkdir -p ~/workspace/custom-skills/seguranca-apps-ia
-cp SKILL.md skill.yaml ~/workspace/custom-skills/seguranca-apps-ia/
-cp -r modulos checklist prompts relatorio scripts docs controles.csv \
-  ~/workspace/custom-skills/seguranca-apps-ia/
-```
-
-Depois confirme que ela aparece na busca de skills do Muse
-(`muse.skill_search` com "segurança auditoria app IA").
+- **Num agente que aceita skills em pasta:** clone este repositório e copie
+  a pasta inteira para o diretório de skills do seu agente, mantendo
+  `SKILL.md`, `skill.yaml`, `modulos/`, `checklist/`, `prompts/`,
+  `relatorio/`, `scripts/`, `docs/` e `controles.csv` juntos. Depois
+  reindexe ou reinicie o agente e peça, por exemplo, "audita a segurança
+  deste projeto" para confirmar que a skill foi reconhecida.
+- **Sem instalar:** cole o conteúdo de
+  [`prompts/prompt-auditoria.md`](prompts/prompt-auditoria.md) no início
+  da conversa com qualquer IA e aponte para o projeto que quer auditar.
+  O [checklist](checklist/checklist-auditoria.md) também funciona sozinho,
+  como roteiro manual de revisão.
 
 ## Como usar
 
@@ -127,8 +130,9 @@ Regras que a skill segue sempre:
 
 O orquestrador `scripts/pentest-autorizado.py` chama scanners open source
 **já instalados** — nunca baixa binário automaticamente. Instale somente de
-fontes oficiais, de preferência em espaço do usuário (`~/workspace/tools/bin/`,
-que o orquestrador encontra sozinho; ou qualquer diretório no seu `PATH`):
+fontes oficiais, de preferência num diretório de ferramentas do seu
+usuário que esteja no `PATH` (o orquestrador também procura em
+`~/workspace/tools/bin/`):
 
 | Ferramenta | Fonte oficial | Versão testada |
 |---|---|---|

@@ -50,9 +50,9 @@ As fontes abaixo mantêm suas próprias licenças.
   reservados por padrão).
 - Uso aqui: **somente referência/link** para aprofundamento. Nada copiado.
 
-### 6. Checklist local (14 itens)
+### 6. Checklist de testes (14 itens)
 - Origem: reel de Yago Rocha (@o.yagorocha), "O que um hacker testa no teu app
-  feito com IA", expandido localmente com verificação e correção por item.
+  feito com IA", expandido neste repositório com verificação e correção por item.
 - Uso aqui: incorporado como `checklist/checklist-auditoria.md`, expandido com
   as camadas extras (dependências, headers, rate limit, upload, logs/backup).
 
