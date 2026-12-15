@@ -54,6 +54,8 @@ seguranca-apps-ia/
 ├── controles.csv              ← matriz de 30 controles auditáveis (C01–C30)
 ├── docs/
 │   ├── plano-pentest.md       ← evolução p/ pentest: 7 blocos, fases
+│   ├── plano-fase-2-pentest-ofensivo-autorizado.md
+│   │                           ← fase 2 detalhada (planejada)
 │   └── guia-modo-formal.md    ← modo formal opcional (escopo assinado)
 ├── checklist/
 │   └── checklist-auditoria.md ← os 14 itens + camadas extras, marcável
