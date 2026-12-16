@@ -65,6 +65,10 @@ seguranca-apps-ia/
 │   ├── modelo-relatorio.md    ← modelo de relatório de achados
 │   └── modelo-escopo.md       ← escopo de pentest autorizado (preencher antes)
 ├── benchmark/                 ← EXPERIMENTO de medição (não é avaliação)
+├── pentest/                   ← sistema de pentest autorizado com IA
+│                                 plugável: executor do método, com
+│                                 travas, laboratório e gabarito
+│                                 (ver pentest/README.md)
 └── scripts/
     ├── scan-segredos.py       ← scanner próprio, somente leitura endurecida
     ├── local_scan.py          ← leitura local segura (sem symlink/especial)
@@ -113,9 +117,12 @@ Peça em linguagem natural, por exemplo:
   [docs/guia-modo-formal.md](docs/guia-modo-formal.md). Requer
   `pip install -r requirements.txt` num venv. O fluxo simples continua o padrão.
 - "Roda um pentest no meu app" → modo pentest autorizado: exige autorização
-  escrita e escopo registrado; varredura com scanners open source já
-  instalados (nunca baixa binário automaticamente). Plano completo em
-  [docs/plano-pentest.md](docs/plano-pentest.md)
+  escrita e escopo registrado. Duas vias: a varredura com scanners open
+  source já instalados (nunca baixa binário automaticamente) e o sistema
+  em [`pentest/`](pentest/README.md), que lê a superfície e o código,
+  levanta hipóteses, tenta provar cada uma contra ambiente de teste e só
+  reporta o que demonstrou, conectando qualquer modelo de IA por
+  configuração. Plano completo em [docs/plano-pentest.md](docs/plano-pentest.md)
 
 Regras que a skill segue sempre:
 
@@ -151,10 +158,12 @@ declarada, alvo exato no arquivo de escopo e simulação por padrão.
 
 ## Limitações (o que ficou de fora)
 
-- **Pentest só na fase 1 (varredura orquestrada) e só com autorização +
-  escopo.** DAST ativo profundo, infra/rede, lógica de negócio executada,
-  mobile/API a fundo e LGPD são fases seguintes do
-  [plano](docs/plano-pentest.md), ainda não implementadas.
+- **Pentest com travas de autorização.** A varredura orquestrada é a fase 1;
+  o sistema em `pentest/` executa o método com escopo estruturado,
+  allowlist, laboratório com gabarito e IA plugável, provando achado antes
+  de reportar. Autenticado com matriz de papéis, playbooks de lógica de
+  negócio e reteste são as fases seguintes do
+  [plano](docs/plano-pentest.md).
 - **Não cobre** segurança de rede/infra profunda (firewall, segmentação), binários/
   memória (C/C++), mobile nativo a fundo, nem conformidade legal (LGPD é tema próprio).
 - **Não garante ausência de brechas.** Cobre as classes de falha mais comuns e graves;
