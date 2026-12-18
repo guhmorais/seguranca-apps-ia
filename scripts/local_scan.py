@@ -18,7 +18,7 @@ PADROES = [
     ("secret key Stripe", re.compile(r"\b(sk|rk)_live_[0-9a-zA-Z]{16,}\b")),
     ("JWT", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b")),
     ("atribuição de segredo", re.compile(
-        r"""(?i)\b(api[_-]?key|secret|password|senha|token|service[_-]?role)\b["']?\s*[:=]\s*["']?[^\s"',;{}]{8,}""")),
+        r"""(?i)\b(api[_-]?key|secret|password|senha|token|service[_-]?role)\b["']?\s*[:=]\s*(["']?[^\s"',;{}]{8,})""")),
     ("URL com senha embutida", re.compile(r"\b\w+://[^/\s:'\"]+:[^/\s@'\"]+@")),
 ]
 
@@ -87,7 +87,14 @@ def scan(root, *, snapshot=None):
                 r["signals"].append(signal)
         for number, line in enumerate(text.splitlines(), 1):
             for index, (label, pattern) in enumerate(PADROES, 1):
-                if pattern.search(line):
+                match = pattern.search(line)
+                if match and index == 8:
+                    # Referência a variável/código (self.chave, corpo.get(...))
+                    # não é segredo literal; valor entre aspas continua alertando.
+                    valor = match.group(2)
+                    if not valor.startswith(("'", '"')) and ("." in valor or "(" in valor):
+                        continue
+                if match:
                     if len(r["alerts"]) >= 1000:
                         return skip("alert_limit")
                     r["alerts"].append(dict(path=location, line=number,
