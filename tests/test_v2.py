@@ -83,6 +83,12 @@ class TestV2(unittest.TestCase):
         self.assertEqual(len(r["alerts"]), 4)
         self.assertNotIn(value, json.dumps(r))
 
+    def test_referencia_codigo_nao_e_segredo(self):
+        (self.root/"app.py").write_text(
+            'headers = {"x-api-key": self.chave}\n'
+            'senha = corpo.get("senha", [""])[0]\n')
+        self.assertEqual(scan(self.root)["alerts"], [])
+
     def test_scope(self):
         self.assertTrue(scope_for(self.scope, self.root, "ana"))
         for k, value in [("operator","outro"), ("days",0), ("mode","remote"),
